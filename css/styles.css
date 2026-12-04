@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    padding: 30px 15px;
+}
+
+.caja {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1 {
+    margin-bottom: 15px;
+}
+
+.barra {
+    width: 100%;
+    height: 12px;
+    background-color: #dddddd;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.progreso {
+    width: 0%;
+    height: 100%;
+    background-color: #1a6fc4;
+    border-radius: 10px;
+}
+
+#porcentaje {
+    margin: 5px 0 15px 0;
+}
+
+.nueva {
+    display: flex;
+    gap: 10px;
+}
+
+.nueva input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    background-color: #1a6fc4;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #bbbbbb;
+    cursor: not-allowed;
+}
+
+.error {
+    color: red;
+    min-height: 20px;
+    margin-top: 5px;
+}
+
+ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-bottom: 1px solid #dddddd;
+}
+
+li span {
+    flex: 1;
+    min-width: 120px;
+    overflow-wrap: anywhere;
+}
+
+.eliminar {
+    background-color: #dc3545;
+}
+
+li.hecha {
+    background-color: #d4f5d9;
+}
+
+li.hecha span {
+    text-decoration: line-through;
+}
+
+#mensaje-vacio {
+    text-align: center;
+    color: gray;
+    margin-top: 15px;
+}
+
+.oculto {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px 0;
+    }
+
+    .caja {
+        border-radius: 0;
+        padding: 15px;
+    }
+}
