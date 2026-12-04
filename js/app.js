@@ -34,3 +34,57 @@ function actualizar() {
     }
 }
 
+function agregarTarea() {
+    const valor = texto.value.trim();
+
+    if (valor === "") {
+        error.textContent = "Escribe una tarea antes de agregar";
+        return;
+    }
+
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = valor;
+
+    const botonCompletar = document.createElement("button");
+    botonCompletar.textContent = "Completar";
+    botonCompletar.classList.add("completar");
+
+    const botonEliminar = document.createElement("button");
+    botonEliminar.textContent = "Eliminar";
+    botonEliminar.classList.add("eliminar");
+
+    li.append(span, botonCompletar, botonEliminar);
+    lista.append(li);
+
+    texto.value = "";
+    error.textContent = "";
+    actualizar();
+}
+
+agregar.addEventListener("click", agregarTarea);
+
+texto.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        agregarTarea();
+    }
+});
+
+lista.addEventListener("click", function (e) {
+    const boton = e.target;
+    const li = boton.closest("li");
+
+    if (boton.classList.contains("completar")) {
+        li.classList.add("hecha");
+        boton.disabled = true;
+    }
+
+    if (boton.classList.contains("eliminar")) {
+        li.remove();
+    }
+
+    actualizar();
+});
+
+actualizar();
