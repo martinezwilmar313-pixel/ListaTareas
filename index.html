@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tareas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <main class="tarjeta">
+        <h1>Lista de tareas</h1>
+
+        <p class="contadores">
+            Total: <span id="total">0</span> |
+            Completadas: <span id="completadas">0</span> |
+            Pendientes: <span id="pendientes">0</span>
+        </p>
+
+        <div class="barra" role="progressbar" aria-label="Progreso de tareas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="relleno" id="relleno"></div>
+        </div>
+        <p class="porcentaje" id="porcentaje">0 % completado</p>
+
+        <div class="nueva">
+            <input type="text" id="tarea-input" placeholder="Escribe una tarea..." aria-label="Nueva tarea">
+            <button type="button" id="btn-agregar" class="btn btn-agregar">Agregar</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+
+        <ul class="lista" id="lista"></ul>
+        <p class="vacio" id="vacio">No hay tareas registradas</p>
+    </main>
+</body>
+</html>
